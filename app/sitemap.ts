@@ -5,7 +5,7 @@ import { routes } from "@/lib/routes";
 const pages = [routes.home, routes.menu, routes.about, routes.gallery, routes.contact];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-11-23");
+  const lastModified = new Date("2026-12-16");
 
   return pages.map((path) => ({
     url: path === routes.home ? SITE.url : new URL(path, SITE.url).toString(),

@@ -19,7 +19,12 @@ export function Header() {
   const isHome = pathname === routes.home;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState(pathname);
   const [orderOpen, setOrderOpen] = useState(false);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -36,8 +41,13 @@ export function Header() {
   }, [open]);
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const solidHeader = !isHome || scrolled || open;
 
@@ -54,8 +64,8 @@ export function Header() {
               src={images.logoHeader}
               alt={SITE.name}
               fill
-              unoptimized
               className="object-contain transition-transform duration-500 group-hover:scale-105"
+              sizes="64px"
               priority
             />
           </Link>
@@ -97,7 +107,7 @@ export function Header() {
                     key={partner.name}
                     className="relative h-7 w-7 overflow-hidden rounded-full border border-cream/15 bg-black"
                   >
-                    <Image src={partner.logo} alt={partner.name} fill className="object-cover" />
+                    <Image src={partner.logo} alt={partner.name} fill sizes="32px" className="object-cover" />
                   </span>
                 ))}
               </span>
@@ -110,7 +120,7 @@ export function Header() {
               href={whatsappHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-whatsapp px-4 py-2.5 font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-all hover:brightness-110 lg:px-5"
+              className="rounded-full bg-whatsapp-button px-4 py-2.5 font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-all hover:brightness-110 lg:px-5"
             >
               WhatsApp
             </a>
@@ -121,7 +131,7 @@ export function Header() {
             aria-label={open ? "Zatvori meni" : "Otvori meni"}
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="relative flex h-10 w-10 items-center justify-center md:hidden"
+            className="relative flex h-11 w-11 items-center justify-center lg:hidden"
           >
             <span
               className={`absolute h-px w-5 bg-cream transition-all duration-300 ${open ? "rotate-45" : "-translate-y-1.5"}`}
@@ -137,7 +147,7 @@ export function Header() {
       </header>
 
       <div
-        className={`mobile-menu-overlay fixed inset-0 z-40 md:hidden ${
+        className={`mobile-menu-overlay fixed inset-0 z-40 lg:hidden ${
           open ? "mobile-menu-overlay-open" : "mobile-menu-overlay-closed"
         }`}
         aria-hidden={!open}
@@ -178,7 +188,7 @@ export function Header() {
                     key={partner.name}
                     className="relative h-8 w-8 overflow-hidden rounded-full border border-cream/15 bg-black"
                   >
-                    <Image src={partner.logo} alt={partner.name} fill className="object-cover" />
+                    <Image src={partner.logo} alt={partner.name} fill sizes="32px" className="object-cover" />
                   </span>
                 ))}
               </span>
@@ -205,7 +215,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="rounded-full bg-whatsapp py-3.5 text-center font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-white"
+              className="rounded-full bg-whatsapp-button py-3.5 text-center font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-white"
             >
               WhatsApp
             </a>

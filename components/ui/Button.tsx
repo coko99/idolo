@@ -9,7 +9,7 @@ const variants: Record<Variant, string> = {
   ghost:
     "border border-espresso/10 text-espresso hover:border-grad-amber hover:text-burgundy bg-soft-white/60",
   whatsapp:
-    "bg-whatsapp text-white hover:brightness-110 border border-whatsapp",
+    "bg-whatsapp-button text-white hover:brightness-110 border border-whatsapp-button",
 };
 
 type ButtonProps = ComponentPropsWithoutRef<"a"> & {

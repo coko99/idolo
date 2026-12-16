@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/constants";
 import { images } from "@/lib/images";
 
+const INTRO_KEY = "idolo-intro";
 const RING_SIZE = 128;
 const RING_STROKE = 3;
 const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2;
@@ -20,12 +21,23 @@ function easeOutCubic(t: number) {
 export function Preloader() {
   const pathname = usePathname();
   const runId = useRef(0);
+  const shown = useRef(false);
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const currentRun = ++runId.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const alreadySeen = shown.current || window.sessionStorage.getItem(INTRO_KEY) === "1";
+    if (reduceMotion || alreadySeen) {
+      shown.current = true;
+      setProgress(100);
+      setVisible(false);
+      return;
+    }
 
+    const currentRun = ++runId.current;
+    shown.current = true;
+    window.sessionStorage.setItem(INTRO_KEY, "1");
     setVisible(true);
     setProgress(0);
 
@@ -67,6 +79,8 @@ export function Preloader() {
   const ringOffset = RING_CIRCUMFERENCE * (1 - progress / 100);
   const displayPercent = Math.min(100, Math.round(progress));
 
+  if (!visible) return null;
+
   return (
     <div
       className={`preloader ${visible ? "preloader-visible" : "preloader-hidden"}`}
@@ -74,6 +88,7 @@ export function Preloader() {
       aria-live="polite"
       aria-busy={visible}
       role="progressbar"
+      aria-label="Učitavanje sajta"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={displayPercent}
@@ -120,8 +135,8 @@ export function Preloader() {
               src={images.logoHeader}
               alt={SITE.name}
               fill
-              unoptimized
               priority
+              sizes="72px"
               className="object-contain"
             />
           </div>

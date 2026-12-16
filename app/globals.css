@@ -18,6 +18,7 @@
   --dark-green: #1f2e26;
   --olive-green: #3f4a35;
   --whatsapp: #25d366;
+  --whatsapp-button: #146c43;
 
   /* Brand gradient palette */
   --grad-ochre: #c68e3e;
@@ -74,6 +75,7 @@
   --color-dark-green: var(--dark-green);
   --color-olive-green: var(--olive-green);
   --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-button: var(--whatsapp-button);
   --color-grad-ochre: var(--grad-ochre);
   --color-grad-peach: var(--grad-peach);
   --color-grad-amber: var(--grad-amber);
@@ -602,6 +604,11 @@ body {
   }
 }
 
+:focus-visible {
+  outline: 2px solid #ffcc8e;
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -618,6 +625,10 @@ body {
   .powered-by-logo-glow {
     animation: none;
     filter: drop-shadow(0 0 10px rgba(0, 210, 200, 0.5));
+  }
+
+  .preloader {
+    display: none;
   }
 
   .preloader-brand {

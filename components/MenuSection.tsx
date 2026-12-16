@@ -34,6 +34,14 @@ function categoryDomId(id: string) {
   return `meni-${id}`;
 }
 
+function stavkeLabel(count: number) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return "stavka";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "stavke";
+  return "stavki";
+}
+
 function MenuItemCard({
   category,
   item,
@@ -133,7 +141,9 @@ export function MenuSection() {
   const tabsRef = useRef<HTMLDivElement>(null);
   const tabsWrapRef = useRef<HTMLDivElement>(null);
   const activeIdRef = useRef(activeId);
-  activeIdRef.current = activeId;
+  useEffect(() => {
+    activeIdRef.current = activeId;
+  }, [activeId]);
 
   useLayoutEffect(() => {
     const measure = () => {
@@ -190,7 +200,11 @@ export function MenuSection() {
 
   const selectCategory = (id: string) => {
     setActiveId(id);
-    document.getElementById(categoryDomId(id))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(categoryDomId(id))?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   const stickOffset = chrome.header + chrome.tabs;
@@ -252,7 +266,7 @@ export function MenuSection() {
               <div className="mb-8 flex items-end gap-5">
                 <div>
                   <p className="font-body mb-2 text-[10px] uppercase tracking-[0.22em] text-gold/70">
-                    Kategorija · {category.items.length} stavki
+                    Kategorija · {category.items.length} {stavkeLabel(category.items.length)}
                   </p>
                   <h2 className="font-heading text-2xl uppercase tracking-[0.12em] text-soft-white md:text-4xl">
                     {category.label}

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect } from "react";
 import { phoneHref, SITE, whatsappHref } from "@/lib/constants";
 
 const deliveryPartners = [
@@ -31,6 +32,15 @@ export function DeliveryModal({
   itemName,
   showDirectContact = false,
 }: DeliveryModalProps) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
@@ -76,7 +86,7 @@ export function DeliveryModal({
               className="flex items-center gap-4 rounded-xl border border-cream/8 bg-dark-brown/50 p-3 transition-all hover:border-grad-ochre/30 hover:bg-dark-brown/80"
             >
               <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-black">
-                <Image src={partner.logo} alt={partner.name} fill className="object-cover" />
+                <Image src={partner.logo} alt={partner.name} fill sizes="48px" className="object-cover" />
               </div>
               <div>
                 <p className="font-heading text-sm uppercase tracking-[0.1em] text-soft-white">
@@ -132,7 +142,7 @@ export function DeliveryModal({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="flex flex-col items-center justify-center gap-1 rounded-xl bg-whatsapp py-3.5 font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-all hover:brightness-110"
+              className="flex flex-col items-center justify-center gap-1 rounded-xl bg-whatsapp-button py-3.5 font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-all hover:brightness-110"
             >
               WhatsApp
               <span className="text-[9px] font-normal normal-case tracking-normal opacity-80">

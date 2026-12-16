@@ -13,7 +13,11 @@ export function Hero() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+
     const timer = setInterval(() => {
+      if (document.hidden) return;
       setIndex((i) => (i + 1) % heroSlides.length);
     }, INTERVAL_MS);
 
@@ -80,8 +84,8 @@ export function Hero() {
             <div className="gold-line mb-8 w-24" />
 
             <p className="font-body mb-10 max-w-xl text-[15px] leading-[1.8] text-cream/80 md:text-lg">
-              {SITE.name} je restoran u Kruševcu za doručak, hranu i koktele. Idolo Kruševac je mesto za
-              doručak u Kruševcu tokom jutra i za koktele u Kruševcu kada dan prođe.
+              {SITE.name} je caffe bistro u centru Kruševca. Doručak, burgeri, hrana i kokteli, na
+              Kajmakčalanskoj 2.
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -109,7 +113,7 @@ export function Hero() {
                 aria-label={`Slajd ${i + 1}`}
                 aria-current={i === index ? "true" : undefined}
                 onClick={() => goToSlide(i)}
-                className="flex h-11 w-11 items-center justify-center md:h-auto md:w-auto md:p-0"
+                className="flex h-11 w-11 items-center justify-center"
               >
                 <span
                   className={`block rounded-full transition-all duration-500 ease-out ${

@@ -8,6 +8,7 @@ import { safeNextPath, SITE_GATE_COOKIE, SITE_GATE_PASSWORD, SITE_GATE_TOKEN } f
 export const metadata: Metadata = {
   title: { absolute: "Ulaz | IDOLO Caffe Bistro" },
   robots: { index: false, follow: false },
+  alternates: { canonical: "/ulaz" },
 };
 
 async function enter(formData: FormData) {
@@ -59,7 +60,7 @@ export default async function UlazPage({
             required
             aria-label="Šifra"
             placeholder="Šifra"
-            className="font-body w-full rounded-full border border-cream/15 bg-black/30 px-5 py-3 text-center text-base tracking-[0.3em] text-soft-white outline-none focus:border-grad-peach"
+            className="font-body w-full rounded-full border border-cream/15 bg-black/30 px-5 py-3 text-center text-base tracking-[0.3em] text-soft-white focus:border-grad-peach"
           />
           {wrong && <p className="font-body text-sm text-grad-peach">Pogrešna šifra.</p>}
           <button

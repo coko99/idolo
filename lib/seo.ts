@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/constants";
+import { menuCategories, type MenuItem } from "@/lib/menu-data";
 
 export const HOME_TITLE = "IDOLO Caffe Bistro | Restoran u Kruševcu";
 export const HOME_DESCRIPTION =
-  "IDOLO Caffe Bistro je restoran u Kruševcu za doručak, hranu i koktele. Idolo Kruševac: jelovnik, Kajmakčalanska 2 i telefon 069/173-88-00.";
+  "IDOLO Caffe Bistro u Kruševcu: doručak, burgeri i hrana na Kajmakčalanskoj 2. Jelovnik, radno vreme i telefon 069/173-88-00.";
 
 export const MENU_TITLE = "Jelovnik | IDOLO Caffe Bistro Kruševac";
 export const MENU_DESCRIPTION =
@@ -62,7 +63,7 @@ export function pageMetadata({
 export function restaurantJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
+    "@type": ["Restaurant", "LocalBusiness"],
     "@id": `${SITE.url}/#restaurant`,
     name: SITE.name,
     url: SITE.url,
@@ -112,5 +113,63 @@ export function restaurantJsonLd() {
         closes: "01:00",
       },
     ],
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    inLanguage: "sr-Latn",
+    publisher: { "@id": `${SITE.url}/#restaurant` },
+  };
+}
+
+export function breadcrumbJsonLd(crumbs: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.path === "/" ? SITE.url : new URL(crumb.path, SITE.url).toString(),
+    })),
+  };
+}
+
+function menuItemJsonLd(item: MenuItem) {
+  const node: Record<string, unknown> = {
+    "@type": "MenuItem",
+    name: item.name,
+  };
+  const description = [item.description, item.priceLabel].filter(Boolean).join(" ");
+  if (description) node.description = description;
+  if (typeof item.price === "number") {
+    node.offers = {
+      "@type": "Offer",
+      price: item.price,
+      priceCurrency: "RSD",
+    };
+  }
+  return node;
+}
+
+export function menuJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "@id": `${SITE.url}/meni#menu`,
+    name: "Jelovnik IDOLO Caffe Bistro",
+    url: `${SITE.url}/meni`,
+    inLanguage: "sr-Latn",
+    hasMenuSection: menuCategories.map((category) => ({
+      "@type": "MenuSection",
+      name: category.label,
+      hasMenuItem: category.items.map(menuItemJsonLd),
+    })),
   };
 }

@@ -15,19 +15,19 @@ export function Footer() {
                 src={images.logoHeader}
                 alt={SITE.name}
                 fill
-                unoptimized
+                sizes="64px"
                 className="object-contain"
               />
             </div>
             <p className="font-accent text-3xl text-gradient-brand-v md:text-4xl">caffe idolo bistro</p>
             <p className="font-body text-sm leading-relaxed text-cream/65">{SITE.name}</p>
-            <p className="font-body text-sm leading-relaxed text-cream/45">
+            <p className="font-body text-sm leading-relaxed text-cream/55">
               Restoran u Kruševcu za doručak, hranu i koktele.
             </p>
           </div>
 
           <div className="space-y-2">
-            <p className="font-body text-[10px] uppercase tracking-[0.2em] text-gold/60">Adresa</p>
+            <p className="font-body text-[10px] uppercase tracking-[0.2em] text-gold/70">Adresa</p>
             <a
               href={SITE.mapLink}
               target="_blank"
@@ -36,7 +36,7 @@ export function Footer() {
             >
               {SITE.address}
             </a>
-            <p className="font-body text-sm leading-relaxed text-cream/45">
+            <p className="font-body text-sm leading-relaxed text-cream/55">
               {SITE.hours.weekdays}
               <br />
               {SITE.hours.weekend}
@@ -55,23 +55,23 @@ export function Footer() {
         <div className="gold-line my-10 opacity-25" />
 
         <div className="mb-10 flex flex-col items-center gap-3">
-          <p className="font-body text-[10px] uppercase tracking-[0.24em] text-cream/30">Powered by</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.24em] text-cream/55">Powered by</p>
           <BrandCredit />
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
-          <p className="font-body text-[11px] uppercase tracking-[0.14em] text-cream/35">
+          <p className="font-body text-[11px] uppercase tracking-[0.14em] text-cream/55">
             © {new Date().getFullYear()} {SITE.name}
           </p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 md:gap-x-8">
-            <a href={phoneHref()} className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/40 transition-colors hover:text-gold">
+            <a href={phoneHref()} className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/55 transition-colors hover:text-gold">
               Pozovi
             </a>
             <a
               href={whatsappHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/40 transition-colors hover:text-gold"
+              className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/55 transition-colors hover:text-gold"
             >
               WhatsApp
             </a>
@@ -79,7 +79,7 @@ export function Footer() {
               href={SITE.googleReview}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/40 transition-colors hover:text-gold"
+              className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/55 transition-colors hover:text-gold"
             >
               Google recenzija
             </a>
@@ -87,7 +87,7 @@ export function Footer() {
               href={SITE.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/40 transition-colors hover:text-gold"
+              className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/55 transition-colors hover:text-gold"
             >
               Instagram
             </a>

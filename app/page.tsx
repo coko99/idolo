@@ -1,9 +1,10 @@
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { Hero } from "@/components/Hero";
 import { HomeExperience } from "@/components/HomeExperience";
+import { JsonLd } from "@/components/JsonLd";
 import { MealRecommend } from "@/components/MealRecommend";
 import { TopPicks } from "@/components/TopPicks";
-import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { routes } from "@/lib/routes";
 
 export const metadata = pageMetadata({
@@ -15,6 +16,7 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Početna", path: routes.home }])} />
       <Hero />
       <MealRecommend />
       <TopPicks />

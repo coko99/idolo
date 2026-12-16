@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Great_Vibes, Montserrat } from "next/font/google";
 import "./globals.css";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/SiteShell";
 import { SITE } from "@/lib/constants";
-import { HOME_DESCRIPTION, HOME_TITLE, restaurantJsonLd } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, restaurantJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const barlow = Barlow_Condensed({
   variable: "--font-barlow",
@@ -77,12 +78,11 @@ export default function RootLayout({
     <html
       lang="sr-Latn"
       className={`${barlow.variable} ${montserrat.variable} ${greatVibes.variable} scroll-smooth`}
+      data-scroll-behavior="smooth"
     >
       <body className="antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd()) }}
-        />
+        <JsonLd data={restaurantJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

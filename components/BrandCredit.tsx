@@ -19,14 +19,13 @@ export function BrandCredit({
       target="_blank"
       rel="noopener noreferrer"
       className={`brand-credit group flex flex-col items-center gap-2.5 transition-opacity hover:opacity-90 ${className}`}
-      aria-label={`${SITE.poweredBy.name} — cokoladni.photo`}
     >
       <div className={`powered-by-logo-wrap relative ${logoClassName}`}>
         <Image
           src={images.poweredByLogo}
-          alt={SITE.poweredBy.name}
+          alt=""
           fill
-          unoptimized
+          sizes="64px"
           priority={priority}
           className="powered-by-logo-glow object-contain"
         />
