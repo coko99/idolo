@@ -104,6 +104,28 @@ export const menuCategories: MenuCategory[] = [
     ],
   },
   {
+    id: "predjela",
+    label: "Predjela",
+    photos: true,
+    items: [
+      {
+        name: "Čorba",
+        description: "Govedina, krompir, šargarepa.",
+        tag: "novo",
+      },
+      {
+        name: "Tanjir pršute",
+        description: "Pršuta, masline, hleb.",
+        tag: "novo",
+      },
+      {
+        name: "Tanjir sireva",
+        description: "Izbor sireva, orasi, grožđe.",
+        tag: "novo",
+      },
+    ],
+  },
+  {
     id: "tortilje",
     label: "Tortilje",
     photos: true,

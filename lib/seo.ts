@@ -7,7 +7,7 @@ export const HOME_DESCRIPTION =
 
 export const MENU_TITLE = "Jelovnik | IDOLO Caffe Bistro Kruševac";
 export const MENU_DESCRIPTION =
-  "Jelovnik IDOLO Caffe Bistro u Kruševcu: doručak, pice, paste, tortilje, burgeri, meso, salate, dezerti, kafe i kokteli, sa nazivima i cenama.";
+  "Jelovnik IDOLO Caffe Bistro u Kruševcu: doručak, predjela, pice, paste, tortilje, burgeri, meso, salate, dezerti, kafe i kokteli, sa nazivima i cenama.";
 
 export const CONTACT_TITLE = "Kontakt | IDOLO Caffe Bistro Kruševac";
 export const CONTACT_DESCRIPTION =

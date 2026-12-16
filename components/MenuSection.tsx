@@ -204,7 +204,7 @@ export function MenuSection() {
             heading="h1"
             accent="Digitalni meni"
             title="Jelovnik"
-            description="Doručak, pice, paste, tortilje, burgeri, meso, salate, dezerti, kafe i kokteli. Listaš ceo cenovnik, a kategorije ostaju gore."
+            description="Doručak, predjela, pice, paste, tortilje, burgeri, meso, salate, dezerti, kafe i kokteli. Listaš ceo cenovnik, a kategorije ostaju gore."
           />
         </div>
 
