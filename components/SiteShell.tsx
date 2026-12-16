@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { ContactFab } from "@/components/ContactFab";
+import { CookieNotice } from "@/components/CookieNotice";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Preloader } from "@/components/Preloader";
@@ -23,6 +24,7 @@ export function SiteShell({ children }: SiteShellProps) {
       <Footer />
       <StickyMobileBar />
       <ContactFab />
+      <CookieNotice />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { phoneHref, SITE, whatsappHref } from "@/lib/constants";
 import { images } from "@/lib/images";
+import { MapEmbed } from "@/components/MapEmbed";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -125,25 +126,7 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-grad-peach/15 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-            <iframe
-              title="Mapa — Idolo Bistro Bar, Kruševac"
-              src={SITE.mapEmbed}
-              width="100%"
-              height="100%"
-              className="min-h-[300px] w-full opacity-90 contrast-[1.05] saturate-[0.85] md:min-h-[420px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            <a
-              href={SITE.mapLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-[44px] items-center justify-center border-t border-grad-peach/15 bg-black/40 px-4 py-3 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-grad-peach transition-colors hover:bg-black/55"
-            >
-              Otvori u Google Maps
-            </a>
-          </div>
+          <MapEmbed />
         </div>
       </div>
     </section>

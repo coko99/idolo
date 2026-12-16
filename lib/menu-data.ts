@@ -109,17 +109,20 @@ export const menuCategories: MenuCategory[] = [
     photos: true,
     items: [
       {
-        name: "Čorba",
+        name: "Teleća čorba",
+        price: 400,
         description: "Kremasta, sa začinskim biljem.",
         tag: "novo",
       },
       {
         name: "Tanjir pršute",
+        price: 750,
         description: "Pršuta, masline.",
         tag: "novo",
       },
       {
         name: "Tanjir sireva",
+        price: 720,
         description: "Izbor sireva, orasi, grožđe.",
         tag: "novo",
       },

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { BrandCredit } from "@/components/BrandCredit";
 import { LegalFinePrint } from "@/components/LegalFinePrint";
 import { phoneHref, SITE, whatsappHref } from "@/lib/constants";
+import { routes } from "@/lib/routes";
 import { images } from "@/lib/images";
 
 export function Footer() {
@@ -90,6 +91,12 @@ export function Footer() {
               className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/55 transition-colors hover:text-gold"
             >
               Instagram
+            </a>
+            <a href={routes.privacy} className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/55 transition-colors hover:text-gold">
+              Privatnost
+            </a>
+            <a href={routes.cookies} className="font-body text-[11px] uppercase tracking-[0.16em] text-cream/55 transition-colors hover:text-gold">
+              Kolačići
             </a>
           </div>
         </div>

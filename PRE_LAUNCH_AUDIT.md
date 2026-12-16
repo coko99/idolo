@@ -4,6 +4,18 @@ Datum provere: 16. decembar 2026, popodne (Beograd, UTC+1).
 
 Odluka: **NOT READY FOR PRODUCTION**
 
+## Dopuna, 16. decembar 2026, uveče (Beograd)
+
+Urađeno posle prvog izveštaja:
+
+- Teleća čorba 400 RSD, Tanjir pršute 750 RSD, Tanjir sireva 720 RSD. Opisi jela nisu menjani. Schema dobija `Offer` jer je cena broj.
+- Domen koji restoran želi je `idolo-bistro.rs`. Javni DNS (1.1.1.1 i 8.8.8.8) nema A ni NS zapise, pa se adresa ne otvara. Canonical, sitemap i schema i dalje pokazuju na `https://idolo.vercel.app`. Nisu preusmereni na domen koji ne postoji.
+- Dodate su `/politika-privatnosti` i `/politika-kolacica`, linkovi u footeru i traka sa „Prihvatam” i „Samo neophodni”. Google mapa na kontaktu učitava se tek posle prihvatanja. Analitika i dalje nije ubačena. Tekst prati stvarni rad sajta i nije pravni pregled.
+- Stranica 404 ima naslov, broj i linkove ka početnoj, jelovniku i kontaktu. Sa kolačićem ulaza odgovor je 404. Bez kolačića kapija i dalje vodi na `/ulaz`, pa gost tu stranicu još ne vidi.
+- Isti prolaz u Chrome-u, Firefoxu 144, WebKitu (motor Safarija) i Edge-u: nema horizontalnog skrola na 320, 390, 768 i 1440, cene su na karticama, traka nestaje posle prihvatanja, mapa se pojavi. Fizički iPhone nije bio na raspolaganju. WebKit na lokalnom HTTP-u prijavljuje odbijene Next RSC zahteve, a HTML stranice se ipak prikaže. To se nije ponovilo u Chrome-u, Firefoxu i Edge-u.
+
+Odluka se ne menja. Kapija, DNS za `idolo-bistro.rs` i nepotvrđeno radno vreme i dalje stoje.
+
 Sajt kao aplikacija se gradi, prolazi lint i produkcioni build, i na lokalnom produkcionom serveru ima Lighthouse 100 za Performance, Accessibility, Best Practices i SEO. Javno puštanje i dalje blokiraju ulazna šifra, tri jela bez cene i to što kanonski domen nije `idolo.rs`. `idolo.rs` trenutno prikazuje drugu, tuđu prodavnicu.
 
 Pravna usklađenost nije potvrđena. Ovaj izveštaj nije pravni savet.

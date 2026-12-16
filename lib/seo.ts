@@ -22,6 +22,14 @@ export const GALLERY_TITLE = "Galerija | IDOLO Caffe Bistro Kruševac";
 export const GALLERY_DESCRIPTION =
   "Fotografije hrane, doručka, koktela i enterijera IDOLO Caffe Bistro u Kruševcu.";
 
+export const PRIVACY_TITLE = "Politika privatnosti | IDOLO Caffe Bistro Kruševac";
+export const PRIVACY_DESCRIPTION =
+  "Ko obrađuje podatke na sajtu IDOLO Caffe Bistro, koje kolačiće sajt koristi i kome se možete obratiti.";
+
+export const COOKIES_TITLE = "Politika kolačića | IDOLO Caffe Bistro Kruševac";
+export const COOKIES_DESCRIPTION =
+  "Neophodni i opcioni kolačići sajta IDOLO Caffe Bistro i način da prihvatite ili povučete saglasnost.";
+
 const shareImage = {
   url: "/images/dishes/lava-piletina.jpg",
   width: 960,

@@ -2,6 +2,11 @@ export const SITE = {
   name: "IDOLO Caffe Bistro",
   tagline: "Caffe Bistro Idolo",
   url: "https://idolo.vercel.app",
+  /**
+   * Domen koji restoran želi za javni sajt. Još nema DNS zapise,
+   * pa canonical, sitemap i schema ostaju na `url`.
+   */
+  plannedHost: "idolo-bistro.rs",
   phone: "0691738800",
   phoneDisplay: "069/173-88-00",
   address: "Kajmakčalanska 2, Kruševac",

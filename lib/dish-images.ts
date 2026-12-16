@@ -34,7 +34,7 @@ export const dishImages: Record<string, string> = {
   "Piletina u sosu od pečuraka": "/images/dishes/piletina-pecurke.jpg",
   "Pljeskavica": "/images/dishes/pljeskavica.jpg",
   "Ćevapi": "/images/dishes/cevapi.jpg",
-  "Čorba": "/images/dishes/corba.jpg",
+  "Teleća čorba": "/images/dishes/corba.jpg",
   "Tanjir pršute": "/images/dishes/tanjir-prsute.jpg",
   "Tanjir sireva": "/images/dishes/tanjir-sireva.jpg",
   "Bečka šnicla": "/images/dishes/becka-snicla.jpg",

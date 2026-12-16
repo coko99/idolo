@@ -4,6 +4,8 @@ export const routes = {
   about: "/o-nama",
   gallery: "/galerija",
   contact: "/kontakt",
+  privacy: "/politika-privatnosti",
+  cookies: "/politika-kolacica",
 } as const;
 
 export function menuCategoryHref(categoryId: string) {
