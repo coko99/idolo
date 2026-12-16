@@ -110,12 +110,12 @@ export const menuCategories: MenuCategory[] = [
     items: [
       {
         name: "Čorba",
-        description: "Govedina, krompir, šargarepa.",
+        description: "Kremasta, sa začinskim biljem.",
         tag: "novo",
       },
       {
         name: "Tanjir pršute",
-        description: "Pršuta, masline, hleb.",
+        description: "Pršuta, masline.",
         tag: "novo",
       },
       {
